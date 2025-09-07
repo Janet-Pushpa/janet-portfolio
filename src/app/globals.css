@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
+/* Light mode (default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --card-background: #E0E0E0;
+  --accent-color: #6A6A6A;
+}
+
+/* Dark mode */
+.dark {
+  --background: #0E0E0E;
+  --foreground: #FFFFFF;
+  --card-background: #2A2A2A;
+  --accent-color: #707070;
 }
 
 @theme inline {
@@ -12,15 +23,217 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hero Section Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1.5s ease-out forwards;
+  animation-delay: 0.5s; /* Delay the animation slightly */
+  opacity: 0; /* Start invisible */
+}
+
+/* About Section Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.8s ease-out forwards;
+  opacity: 0; /* Start invisible */
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+/* Enhanced UX Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-pop-up {
+  animation: popUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-bottom {
+  animation: slideInFromBottom 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* Animation Delays */
+.animation-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animation-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-700 {
+  animation-delay: 0.7s;
+}
+
+.animation-delay-800 {
+  animation-delay: 0.8s;
+}
+
+/* Gradient Utilities */
+.gradient-bg-primary {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 50%, #FFFFFF 100%);
+}
+
+.dark .gradient-bg-primary {
+  background: linear-gradient(135deg, #0E0E0E 0%, #1A1A1A 50%, #0E0E0E 100%);
+}
+
+.gradient-bg-secondary {
+  background: linear-gradient(135deg, #E0E0E0 0%, #F0F0F0 50%, #E0E0E0 100%);
+}
+
+.dark .gradient-bg-secondary {
+  background: linear-gradient(135deg, #2A2A2A 0%, #3A3A3A 50%, #2A2A2A 100%);
+}
+
+.gradient-bg-accent {
+  background: linear-gradient(135deg, #6A6A6A 0%, #8A8A8A 50%, #6A6A6A 100%);
+}
+
+.dark .gradient-bg-accent {
+  background: linear-gradient(135deg, #707070 0%, #8A8A8A 50%, #707070 100%);
+}
+
+.gradient-bg-skill {
+  background: linear-gradient(135deg, #D0D0D0 0%, #C0C0C0 50%, #D0D0D0 100%);
+}
+
+.dark .gradient-bg-skill {
+  background: linear-gradient(135deg, #1A1A1A 0%, #1F1F1F 50%, #1A1A1A 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E0E0E0 50%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E0E0E0 50%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  background: linear-gradient(135deg, #E0E0E0, #6A6A6A, #E0E0E0);
+  padding: 1px;
+  border-radius: 8px;
+}
+
+.dark .gradient-border {
+  background: linear-gradient(135deg, #2A2A2A, #707070, #2A2A2A);
+}
+
+.gradient-border-inner {
+  background: #FFFFFF;
+  border-radius: 7px;
+  width: 100%;
+  height: 100%;
+}
+
+.dark .gradient-border-inner {
+  background: #0E0E0E;
+}
+
+.heading-thick-black {
+  color: #232323;
+}
+
+.dark .heading-thick-black {
+  color: #FFFFFF;
 }
